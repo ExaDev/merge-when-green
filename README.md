@@ -53,6 +53,8 @@ jobs:
 
 Do not add a checkout step. Running no pull request code is what makes the `pull_request_target` trigger safe.
 
+By default GitHub blocks `pull_request_target` in public repositories, enforced from 2 December 2026 ([GitHub's guide](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target)). In a public repository, create an [Actions policy](https://docs.github.com/en/actions/how-tos/administer/control-workflow-execution) targeting this workflow file, with an event rule that allows `pull_request_target`. The rule is an allowlist, so name every other event the file uses too (`workflow_run` in the example above). Without the policy, adding the label or marking a pull request ready merges nothing, while `workflow_run` still does.
+
 A draft is never merged. To have labelled drafts marked ready once the check passes, and then merged, run [`ready-when-green`](https://github.com/ExaDev/ready-when-green) in a workflow beside this one: the `ready_for_review` event it causes starts this workflow again, which merges the pull request.
 
 ## Inputs
