@@ -1,3 +1,9 @@
+## [1.8.1](https://github.com/ExaDev/merge-when-green/compare/v1.8.0...v1.8.1) (2026-11-30)
+
+### Documentation
+
+- document the Actions policy pull_request_target needs ([2103dbd](https://github.com/ExaDev/merge-when-green/commit/2103dbd58ab557f25f2869d42160e69229fdffac))
+
 ## [1.8.0](https://github.com/ExaDev/merge-when-green/compare/v1.7.0...v1.8.0) (2026-11-17)
 
 ### Features
