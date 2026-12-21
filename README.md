@@ -69,12 +69,13 @@ A draft is never merged. To have labelled drafts marked ready once the check pas
 | `rerun-lost-runners`  | `0`                 | How many times a workflow run whose failed jobs were all lost to their runner is re-run, never for a test or build failure or a job's own timeout. Needs a `workflow_run` trigger and `actions: write` on `read-token`.                                                                                                                                          |
 | `read-token`          | `github.token`      | Token used to read pull requests, checks and review threads.                                                                                                                                                                                                                                                                                                     |
 | `update-behind`       | `false`             | For `fast-forward`: rebase a pull request that is behind its base onto it and push the result to its branch, instead of leaving it. Never done for a fork. CI then runs on the new head and a later run merges it.                                                                                                                                               |
+| `merge-behind`        | `false`             | For `fast-forward`: merge a pull request that is behind its base by pushing a merge commit of its tested head onto the base branch, instead of rebasing it. Its checks are not run again; the base branch's own checks test the combined tree. One that doesn't merge cleanly, or whose base keeps moving, is left to `update-behind`.                           |
 | `allow-merge-commits` | `false`             | For `fast-forward`: merge a pull request that holds merge commits, which puts them on the base branch, instead of refusing it. With `update-behind`, such a pull request that is behind is brought up to date by merging the base into it, since a rebase would drop its merge commits.                                                                          |
 | `head-sha`            | event's head commit | Commit to act on.                                                                                                                                                                                                                                                                                                                                                |
 
 ### Merging with a deploy key
 
-A deploy key is an SSH key, so it cannot call the merge API. With `merge-method: fast-forward` the action instead fetches the pull request's head and pushes that exact commit to the base branch over SSH, which GitHub records as the pull request being merged, and which starts workflows (unlike a push made with `GITHUB_TOKEN`). The deploy key needs write access, and must be a bypass actor if the base branch is protected. Because it is a push of existing commits, a pull request that is behind its base is not merged (the push is rejected) and is left for its author to update; `rebase` is the method that handles that case.
+A deploy key is an SSH key, so it cannot call the merge API. With `merge-method: fast-forward` the action instead fetches the pull request's head and pushes that exact commit to the base branch over SSH, which GitHub records as the pull request being merged, and which starts workflows (unlike a push made with `GITHUB_TOKEN`). The deploy key needs write access, and must be a bypass actor if the base branch is protected. Because it is a push of existing commits, a pull request that is behind its base is not merged (the push is rejected) and is left for its author to update, unless `update-behind` or `merge-behind` says otherwise; `rebase` is the API method that handles that case.
 
 ```yaml
 - uses: ExaDev/merge-when-green@v1
@@ -83,6 +84,20 @@ A deploy key is an SSH key, so it cannot call the merge API. With `merge-method:
     ssh-key: ${{ secrets.MERGE_DEPLOY_KEY }}
     required-check: Required checks
 ```
+
+With `update-behind: true` a pull request behind its base is rebased onto it instead, and has to pass its checks again before a later run merges it. Where CI takes longer than the gap between merges, that can repeat for hours, each rebase replacing a green head. `merge-behind: true` breaks the loop: a behind pull request that merges cleanly is merged with a merge commit of the head that passed, pushed to the base branch with the same deploy key, and only one that conflicts falls back to `update-behind`. A pull request that is not behind is still fast-forwarded.
+
+```yaml
+- uses: ExaDev/merge-when-green@v1
+  with:
+    merge-method: fast-forward
+    merge-behind: true
+    update-behind: true
+    ssh-key: ${{ secrets.MERGE_DEPLOY_KEY }}
+    required-check: Required checks
+```
+
+The trade-off: the combined tree (the tested head merged with whatever reached the base since) is not checked before it lands. The checks that run on a push to the base branch are the gate for it, so they must run on that push, and a failure there is fixed on the base branch. Leave `merge-behind` off where every tree must pass before it reaches the base.
 
 A pull request with more than one page of review threads counts as having an unresolved one.
 

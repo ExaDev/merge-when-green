@@ -26,6 +26,9 @@ inputs:
   update-behind:
     description: For fast-forward, rebase a pull request that is behind its base onto it and push the result to its branch (never a fork's).
     default: "false"
+  merge-behind:
+    description: For fast-forward, merge a pull request that is behind its base by pushing a merge commit of its checked head onto the base branch, instead of leaving it or rebasing it. Its checks are not run again, so the base branch's own checks are what test the combined tree. One that doesn't merge cleanly, or whose base keeps moving under the push, is left to update-behind.
+    default: "false"
   allow-merge-commits:
     description: For fast-forward, merge a pull request that holds merge commits, which puts them on the base branch, instead of refusing it. With update-behind, such a pull request is brought up to date by merging the base into it, since a rebase would drop its merge commits.
     default: "false"
@@ -55,6 +58,7 @@ runs:
         app-private-key: ${{ inputs.app-private-key }}
         ssh-key: ${{ inputs.ssh-key }}
         update-behind: ${{ inputs.update-behind }}
+        merge-behind: ${{ inputs.merge-behind }}
         allow-merge-commits: ${{ inputs.allow-merge-commits }}
         rerun-lost-runners: ${{ inputs.rerun-lost-runners }}
         read-token: ${{ inputs.read-token }}
