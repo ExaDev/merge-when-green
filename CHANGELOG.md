@@ -1,3 +1,9 @@
+## [1.9.0](https://github.com/ExaDev/merge-when-green/compare/v1.8.1...v1.9.0) (2026-12-21)
+
+### Features
+
+- pass merge-behind through to merge-when ([ab11788](https://github.com/ExaDev/merge-when-green/commit/ab117888797cb3a8a7632c5f550f33a6344ab223))
+
 ## [1.8.1](https://github.com/ExaDev/merge-when-green/compare/v1.8.0...v1.8.1) (2026-11-30)
 
 ### Documentation
