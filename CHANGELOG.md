@@ -1,3 +1,9 @@
+## [1.9.1](https://github.com/ExaDev/merge-when-green/compare/v1.9.0...v1.9.1) (2026-12-22)
+
+### Bug Fixes
+
+- merge only a pull request that targets the default branch ([c095eb6](https://github.com/ExaDev/merge-when-green/commit/c095eb65ac19aaf266654277c00ac2d557bfa560))
+
 ## [1.9.0](https://github.com/ExaDev/merge-when-green/compare/v1.8.1...v1.9.0) (2026-12-21)
 
 ### Features
