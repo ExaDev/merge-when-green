@@ -12,6 +12,9 @@ inputs:
   label:
     description: Label that opts a pull request in.
     default: automerge
+  base:
+    description: Branch a pull request must target to be merged. A stacked pull request targets its parent's branch, so it is left until it is retargeted.
+    default: ${{ github.event.repository.default_branch }}
   merge-method:
     description: rebase, squash, merge (through the API, which needs a token) or fast-forward (a push of the head commit to the base branch, with a token or a deploy key).
     default: rebase
@@ -49,6 +52,7 @@ runs:
       with:
         when: |
           label: ${{ inputs.label }}
+          base: ${{ inputs.base }}
           check: ${{ inputs.required-check }}
           not-draft
           threads-resolved
