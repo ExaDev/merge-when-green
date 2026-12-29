@@ -1,3 +1,9 @@
+## [1.10.0](https://github.com/ExaDev/merge-when-green/compare/v1.9.1...v1.10.0) (2026-12-29)
+
+### Features
+
+- pass release-files, release-authors and release-pusher through to merge-when ([50004ce](https://github.com/ExaDev/merge-when-green/commit/50004ce67239672c68b66fb2d6ff7281a2de4ec0))
+
 ## [1.9.1](https://github.com/ExaDev/merge-when-green/compare/v1.9.0...v1.9.1) (2026-12-22)
 
 ### Bug Fixes
